@@ -14,7 +14,7 @@ import {
   positionRecord,
   reportIntervalS,
   sampleWalk,
-  welfareDecision,
+  cueDecision,
   withHash,
   zoneAt,
 } from "../src/boundary.mjs";
@@ -101,7 +101,7 @@ test("the content hash changes when a corner moves and ignores key order", async
 });
 
 test("the pulse decision stays off unless every gate is open", () => {
-  const quiet = welfareDecision({
+  const quiet = cueDecision({
     zone: "outside",
     gpsValid: true,
     boundaryValid: true,
@@ -114,7 +114,7 @@ test("the pulse decision stays off unless every gate is open", () => {
   assert.equal(quiet.pulse, false);
   assert.ok(quiet.reasons.includes("pulse-output-off"));
 
-  const allowed = welfareDecision({
+  const allowed = cueDecision({
     zone: "outside",
     gpsValid: true,
     boundaryValid: true,
@@ -125,7 +125,7 @@ test("the pulse decision stays off unless every gate is open", () => {
   });
   assert.equal(allowed.pulse, true);
 
-  const warning = welfareDecision({
+  const warning = cueDecision({
     zone: "warning",
     gpsValid: true,
     boundaryValid: true,
@@ -137,7 +137,7 @@ test("the pulse decision stays off unless every gate is open", () => {
   assert.equal(warning.audio, true);
   assert.equal(warning.pulse, false);
 
-  const returning = welfareDecision({
+  const returning = cueDecision({
     zone: "outside",
     gpsValid: true,
     boundaryValid: true,
@@ -149,7 +149,7 @@ test("the pulse decision stays off unless every gate is open", () => {
   assert.equal(returning.audio, false);
   assert.equal(returning.pulse, false);
 
-  const capped = welfareDecision({
+  const capped = cueDecision({
     zone: "outside",
     gpsValid: true,
     boundaryValid: true,
@@ -162,7 +162,7 @@ test("the pulse decision stays off unless every gate is open", () => {
   assert.equal(capped.pulse, false);
   assert.ok(capped.reasons.includes("pulse-cap"));
 
-  const raised = welfareDecision({
+  const raised = cueDecision({
     zone: "outside",
     gpsValid: true,
     boundaryValid: true,
@@ -175,7 +175,7 @@ test("the pulse decision stays off unless every gate is open", () => {
   assert.equal(raised.pulse, false);
   assert.ok(raised.reasons.includes("pulse-cap"));
 
-  const lostFix = welfareDecision({
+  const lostFix = cueDecision({
     zone: "outside",
     gpsValid: false,
     boundaryValid: true,
@@ -242,7 +242,7 @@ test("cues require a reported GPS error of 3.5 m or better", () => {
   assert.equal(gpsAccurateEnough(3.5), true);
   assert.equal(gpsAccurateEnough(3.6), false);
   assert.equal(gpsAccurateEnough(undefined), false);
-  const poor = welfareDecision({
+  const poor = cueDecision({
     zone: "outside",
     gpsValid: true,
     accuracyM: 4,
@@ -263,7 +263,7 @@ test("three escape returns inside 24 hours lock cues", () => {
   assert.equal(escapeLocked([now - hour, now - 2 * hour], now), false);
   assert.equal(escapeLocked([now - hour, now - 2 * hour, now - 3 * hour], now), true);
   assert.equal(escapeLocked([now - 25 * hour, now - 26 * hour, now - 27 * hour], now), false);
-  const locked = welfareDecision({
+  const locked = cueDecision({
     zone: "outside",
     gpsValid: true,
     boundaryValid: true,

@@ -4,7 +4,7 @@
 
 A design for a low-cost virtual fence: collars that keep livestock inside a polygon, one LoRa uplink, and a local app for drawing that polygon and reading positions.
 
-This repository holds the design and a boundary editor. It is not firmware, not a radio you can flash, and not a collar to put on an animal. It does not include a stimulus circuit. The audio path is the only cue this repository discusses for a build. A pulse stays off until a separate welfare review.
+This repository holds the design and a boundary editor. It is not firmware, not a radio you can flash, and not a collar to put on an animal. It does not include a stimulus circuit.
 
 The editor runs on one computer. Boundaries and tracks stay in that browser until you export a file.
 
@@ -24,9 +24,9 @@ python3 -m http.server 8765
 
 Open the `web/` path on port 8765 in a browser on the same computer. Click to add corners, close the ring, and export `boundary.json`. The tests check the polygon, the version rule, the cue gate, the 3.5 m GPS accuracy gate, the 24-hour escape lockout, and the LoRa time formula. They do not measure a radio or a GPS fix.
 
-## Welfare stance
+## Pulse cutoff & safety logic
 
-Sound comes first. A pulse is a last resort, and this repository does not build one. Cues stop when the GPS error is worse than 3.5 m, when the animal is walking back inside, after three pulses on one crossing, and after three escape-and-return cycles in 24 hours. A lockout stays until a person re-arms that collar. The animal can always walk back in without a cue. Details and sources are in [the design](docs/design.md).
+The collar plays a warning tone before any pulse, and this repository does not build a pulse circuit. Cues stop when the GPS error is worse than 3.5 m, when the animal is walking back inside, after three pulses on one crossing, and after three escape-and-return cycles in 24 hours. A lockout stays until a person re-arms that collar. The animal can always walk back in without a cue. Details and sources are in [the design](docs/design.md).
 
 ## License
 

@@ -9,7 +9,7 @@ import {
   isMovingInward,
   positionRecord,
   sampleWalk,
-  welfareDecision,
+  cueDecision,
   withHash,
   zoneAt,
 } from "../src/boundary.mjs";
@@ -153,7 +153,7 @@ function refreshStatus() {
   }
   const zone = zoneAt(state.collar, created.boundary);
   const movingInward = isMovingInward(state.previousCollar, state.collar, created.boundary);
-  const decision = welfareDecision({
+  const decision = cueDecision({
     zone,
     gpsValid: true,
     boundaryValid: true,

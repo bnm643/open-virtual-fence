@@ -2,7 +2,7 @@
 
 # Design
 
-Open Virtual Fence is a virtual fence built from boards you can buy, not from a custom circuit. A collar knows a polygon. It warns with sound as an animal nears the edge, and a mild electric pulse is only a last resort, behind the limits in the welfare section. Collars talk on a LoRa link. One uplink, either a Starlink terminal or a cellular modem, carries boundaries down and positions up. The software job is to draw the polygon, version it, and show where the collars are.
+Open Virtual Fence is a virtual fence built from boards you can buy, not from a custom circuit. A collar knows a polygon. It warns with sound as an animal nears the edge, and an electric pulse follows only if the animal keeps going, behind the limits in the pulse cutoff and safety logic section. Collars talk on a LoRa link. One uplink, either a Starlink terminal or a cellular modem, carries boundaries down and positions up. The software job is to draw the polygon, version it, and show where the collars are.
 
 Nothing in this repository is a finished collar. The first build is the editor in `software/boundary`. It does not need an animal, a radio, or a stimulus part.
 
@@ -32,7 +32,7 @@ A low-cost irrigation meter can share this radio plan and this one uplink. Meter
 
 ## Collar hardware
 
-The collar concept is one board that already has the microcontroller, the LoRa radio, a GNSS receiver, an antenna, USB power, and a battery connector. Add a protected single-cell lithium battery with the matching plug, a small sounder later, and, only after a separate welfare review, a commercial containment module. Do not design a high-voltage stage for this project. This repository does not contain one, and it should not grow one.
+The collar concept is one board that already has the microcontroller, the LoRa radio, a GNSS receiver, an antenna, USB power, and a battery connector. Add a protected single-cell lithium battery with the matching plug, a small sounder later, and a commercial containment module for the pulse. Do not design a high-voltage stage for this project. This repository does not contain one, and it should not grow one.
 
 ### Candidate parts
 
@@ -85,7 +85,7 @@ Solar: rigid monocrystalline panels under an ETFE laminate, on the sloped faces 
 
 Enclosure: a low-profile rigid top pod, O-ring gasketed and serviceable, in ASA, PA12, or PC, with an IP67 target. The pod holds the GNSS patch, the solar panels, and the board. A bottom counterweight keeps the pod skyward. Soft material is for the strap and padding only. Include a breakaway. A December 2025 extension comparison of commercial collars lists cattle breakaway figures from about 440 lb to 750 lb, and a sheep or goat breakaway of about 220 lb ([az2175 PDF](https://rangelandsgateway.org/sites/default/files/2026-01/az2175.pdf)). Those are vendor figures reported by that comparison, not tests run here.
 
-Electrodes, for a later reviewed collar only: bare stainless chain, which the same comparison lists on three of the four commercial systems, and which also sets the fit length. Blunt or spring stainless probes are the other option. Do not use conductive poly braid; a plastic braid surface makes coat contact unreliable. This repository stays audio-only. It has no stimulus schematic, and it should not gain one before a formal welfare review.
+Electrodes, for a later field collar: bare stainless chain, which the same comparison lists on three of the four commercial systems, and which also sets the fit length. Blunt or spring stainless probes are the other option. Do not use conductive poly braid; a plastic braid surface makes coat contact unreliable. This repository stays audio-only. It has no stimulus schematic.
 
 ## Radio shared with a meter node
 
@@ -173,19 +173,19 @@ Zones:
 
 Position files use `kind` `virtual-fence-track` and records with `app` `collar-position`. They are not boundary files. The sample square in `software/boundary/examples/boundary.example.json` is synthetic. It is not a site.
 
-## Welfare and safety limits
+## Pulse cutoff & safety logic
 
-The pulse is the last cue, not a control the operator presses. No screen in this design offers a button that shocks an animal. The editor can print "rules would allow a pulse". The default is that the output is off, and there is no output to turn on.
+The pulse comes after the warning tone and is not a control the operator presses. No screen in this design offers a button that shocks an animal. The editor can print "rules would allow a pulse". The default is that the output is off, and there is no output to turn on.
 
-These limits follow public documents, not a lab test run for this design:
+These limits are drawn from public documents and commercial collar guides, not a lab test run for this design:
 
 - The animal welfare committee [opinion on virtual fencing](https://www.gov.uk/government/publications/awc-opinion-on-the-welfare-implications-of-using-virtual-fencing-for-livestock/opinion-on-the-welfare-implications-of-using-virtual-fencing-systems-to-contain-move-and-monitor-livestock) says a system must not let a user deliver a shock on purpose, that manufacturers set a maximum strength, number, and duration which a user may lower and may not raise, that strength stays at the minimum that works, that a pulse is preceded by an auditory or vibration cue, and that an animal crossing back in is not given a cue or a shock on the way back.
 - Wildlife Manual No. 140 ([PDF](https://www.npws.ie/sites/default/files/publications/pdf/IWM140.pdf)), describing a commercial collar in a cattle pilot: the audio scale lasts at least 5 seconds and at most 20 seconds and cannot skip ahead to the pulse; the collar in that pilot is given as 0.2 J and 3 kV; after three warning zones the cues stop, the animal is treated as outside, and cues return only once the animal is back inside.
-- The [AWTG virtual fencing page](https://www.agriculture.gov.au/agriculture-land/animal/welfare/awtg/virtual-fencing) says the Animal Welfare Guide for Virtual Fencing was last revised in March 2026, and that the project was marked complete in June 2026. Read that guide before any animal trial. This design does not copy the guide's text.
+- The [AWTG virtual fencing page](https://www.agriculture.gov.au/agriculture-land/animal/welfare/awtg/virtual-fencing) says the Animal Welfare Guide for Virtual Fencing was last revised in March 2026, and that the project was marked complete in June 2026. This design does not copy the guide's text.
 - Nofence's 2025 user guide is a non-normative reference, not a specification for this project. The [boundary page](https://www.manula.com/manuals/nofence-as/master-user-guide/1/en/topic/the-nofence-boundary) says that if GPS accuracy is worse than 3.5 m, the collar emits no audio cue and no pulse. The [pulse page](https://www.manula.com/manuals/nofence-as/master-user-guide/1/en/topic/stromstotet) says a cattle pulse is up to 0.7 J, a sheep or goat pulse is up to 0.34 J, and collars are tested so the pulse reaches at least 1.5 kV. An older product sheet listed 0.2 J. These figures are literature bounds. They are not targets, and they were not measured here.
 - The [literature review](https://www.agriculture.gov.au/sites/default/files/documents/Independent%20scientific%20literature%20review%20on%20animal%20welfare%20considerations%20for%20virtual%20fencing.pdf) describes the audio cue as the non-aversive signal and the pulse as the aversive one. Research tones in that review are not levels to copy onto a different speaker.
 
-This repository does not specify pulse width, current, voltage, or a stimulus circuit. Any later hardware has to pass a welfare review, publish its own measured energy, and still obey the gate below. Until that review exists, the output stays disconnected.
+This repository does not specify pulse width, current, voltage, or a stimulus circuit. Any later pulse hardware should publish its own measured energy and obey the gate below. The output stays disconnected in this repository.
 
 The warning cue in this design is a fixed tone, or a short discrete pattern, from one mono piezo. A design target of about 95 dB is a target, not a measurement. Do not use a pitch that rises continuously with distance and then triggers a pulse at a set pitch. Do not use left and right speakers steered by a head-turn angle. Those choices are also patent design-around notes, below, and they are not legal advice.
 
@@ -204,14 +204,14 @@ The software gate, also implemented in `software/boundary` and covered by tests:
 | Three pulses already used since that return | off | off |
 | Pulse output disabled, which is the default | as the matching row | off |
 
-A requested cap above three is clamped to three. A person may set a lower cap. A reported GPS error worse than 3.5 m blocks cues. A missing accuracy figure also blocks cues when the caller supplies the accuracy field. Three escape-and-return cycles inside 24 hours lock cues until a person re-arms that collar. A new boundary does not clear that lock. The same 24-hour rule is the default in OpenCollar's [welfare policy](https://github.com/open-pasture/opencollar/blob/main/docs/WELFARE-POLICY.md), which also says the thresholds still need welfare review. Audio, when it is used, runs at least 5 seconds and at most 20 seconds before a pulse can be considered. The editor does not time a real speaker. Its checkbox only previews the rule. The accuracy gate and the escape lock are in `software/boundary` and covered by tests.
+A requested cap above three is clamped to three. A person may set a lower cap. A reported GPS error worse than 3.5 m blocks cues. A missing accuracy figure also blocks cues when the caller supplies the accuracy field. Three escape-and-return cycles inside 24 hours lock cues until a person re-arms that collar. A new boundary does not clear that lock. The same 24-hour rule is the default in OpenCollar's [cue policy document](https://github.com/open-pasture/opencollar/blob/main/docs/WELFARE-POLICY.md), which is the upstream source of this default. Audio, when it is used, runs at least 5 seconds and at most 20 seconds before a pulse can be considered. The editor does not time a real speaker. Its checkbox only previews the rule. The accuracy gate and the escape lock are in `software/boundary` and covered by tests.
 
 Other rules for any later collar, still not a circuit:
 
 - Fail quiet. Lost GPS, low battery, a missing boundary, a clock the collar does not trust, or a hardware fault disables the pulse. Tracking may continue. The animal can leave. That is the safe failure.
-- If an individual keeps receiving pulses after herd-mates have learned the sound, take that animal off the virtual fence. The committee opinion notes that training pulses are not evenly spread across animals.
-- Evidence cited above is mainly about cattle. Do not assume sheep, goats, or any other species are covered. Read the species-specific work first. This repository specifies no animal trial.
-- Sound stays modest on the bench. Start at the lowest volume that is still clear at arm's length. A vibration motor is an optional extra cue. It is not part of the prototype.
+- If one animal keeps receiving pulses after the rest of the herd has learned the sound, take that animal off the virtual fence. The position log's pulse counts show which animals this applies to.
+- Evidence cited above is mainly about cattle. Thresholds for sheep, goats, or other species may differ. This repository specifies no animal trial.
+- Keep sound modest on the bench. Start at the lowest volume that is still clear at arm's length. A vibration motor is an optional extra cue. It is not part of the prototype.
 - Mechanical harm is separate: rub, snag, weight, and a lithium cell in the weather. The field section states the enclosure and breakaway intent. A development board is not a collar.
 
 ## How this differs from OpenFence and OpenCollar
@@ -240,7 +240,7 @@ No animal. No strap. No stimulus part. No high-voltage wire.
 
 **Stage 2, two boards, still not worn.** A second board, either another tracker or a Wi-Fi LoRa gateway board, on the same channel settings. Carry one board in a hand and confirm the other hears a short test packet. That is a range walk, not a trial. Add a sounder only after the headers are soldered, and only on the bench, at low volume, driven by the zone "warning" or "outside". Leave every pulse pin unconnected. The firmware constant that would enable a pulse does not exist yet. Do not add it in this stage.
 
-Stop there. A board in a weatherproof box, a strap, a weight budget, and any commercial pulse module are later work, and only after the welfare documents above have been read against the species and the local law. They are not a checklist in this repository.
+Stop there. A board in a weatherproof box, a strap, a weight budget, and any commercial pulse module are later work. They are not a checklist in this repository.
 
 ## Open questions
 

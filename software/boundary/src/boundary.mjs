@@ -283,7 +283,7 @@ export function escapeLocked(returnTimesMs, nowMs) {
  * Cue gate. `pulse` can be true only when every safety condition holds.
  * The editor defaults `pulseEnabled` to false, and this repository wires no output.
  */
-export function welfareDecision(state) {
+export function cueDecision(state) {
   const reasons = [];
   const zone = state.zone;
   const requestedCap = Number.isInteger(state.pulseCap) ? state.pulseCap : DEFAULT_PULSE_CAP;
