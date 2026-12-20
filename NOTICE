@@ -1,0 +1,16 @@
+Open Virtual Fence
+Copyright (c) 2026 Contributors
+
+Original documentation and software/boundary code in this repository are
+licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
+
+This repository does not include code or hardware files from OpenFence,
+OpenCollar, or the public repository named open-irrigation-node.
+
+OpenCollar, read on 2026-12-20, states:
+- firmware, scripts, and the device protocol: Apache-2.0
+- hardware and CAD: CERN-OHL-W-2.0
+- docs, photos, and renders: CC BY 4.0
+
+A fork of that project keeps those upstream licenses on the files it
+modifies. This repository's MITNC-1.0 license does not relicense them.

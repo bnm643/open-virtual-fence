@@ -1,0 +1,31 @@
+{
+  "boundary_id": "example-ring",
+  "kind": "virtual-fence-boundary",
+  "ring": [
+    {
+      "lat": 0,
+      "lon": 0
+    },
+    {
+      "lat": 0,
+      "lon": 0.01
+    },
+    {
+      "lat": 0.01,
+      "lon": 0.01
+    },
+    {
+      "lat": 0.01,
+      "lon": 0
+    },
+    {
+      "lat": 0,
+      "lon": 0
+    }
+  ],
+  "schema": 1,
+  "version": 1,
+  "warning_margin_m": 20,
+  "content_hash": "ca4afe1fcd84791ff97b3f9b5c60f7209845c098968958a5afea933d549e9779",
+  "note": "Synthetic ring for tests and the editor. Not a site."
+}
